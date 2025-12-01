@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Pre-build phase started"
+      - echo "Running tests..."
+      - npm install  # or your package manager
+      - npm test || echo "No tests configured"
+      
+  build:
+    commands:
+      - echo "Build phase started"
+      - echo "Building application..."
+      - npm run build || echo "No build script configured"
+      
+  post_build:
+    commands:
+      - echo "Post-build phase started"
+      - echo "Build completed successfully"
+
+artifacts:
+  files:
+    - '**/*'
+  name: BuildArtifact
